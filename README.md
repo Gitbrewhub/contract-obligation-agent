@@ -95,18 +95,16 @@ NVIDIA_API_KEY=your_nvidia_api_key
 | GET | `/contracts/<contract_id>/obligations` | Get the extracted obligations |
 
 ## Folder Structure
-
-```
-contract-obligation-agent/
-├── agents/      # extraction, validation, verification, risk
-├── backend/     # Flask API
-├── database/    # schema and queries
-├── frontend/    # React app
-├── graph/       # LangGraph workflow
-├── ingestion/   # PDF/DOCX parsing and embeddings
-├── pipeline/    # contract processing
-├── tests/       # pytest tests
-└── utils/       # deadline parsing
+```mermaid
+flowchart LR
+    A[PDF / DOCX] --> B[Ingestion]
+    B --> C[Extraction]
+    C --> D[Validation]
+    D --> E[Verification]
+    E --> F[Risk Analysis]
+    F --> G[(PostgreSQL + pgvector)]
+    G --> H[Flask API]
+    H --> I[React UI]
 ```
 
 ## Design Decisions
